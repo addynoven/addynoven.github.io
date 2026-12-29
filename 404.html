@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<script>
+(function () {
+  var NEW_ORIGIN = "https://addynoven.github.io";
+  var m = /^\/(neonhub|neonmanga)(\/|$)/i.exec(location.pathname);
+  if (!m) return;
+  var rest = location.pathname.replace(/^\/[^\/]+/, "");
+  if (rest === "") rest = "/";
+  var target = null;
+  try {
+    target = new URL(NEW_ORIGIN + "/ikki" + rest + location.search + location.hash);
+  } catch (e) {
+    target = null;
+  }
+  if (target && target.origin === NEW_ORIGIN &&
+      (target.pathname === "/ikki/" || target.pathname.indexOf("/ikki/") === 0)) {
+    location.replace(target.href);
+  }
+})();
+</script>
+</head>
+<body>
+<h1>Page not found</h1>
+<p>This page does not exist. <a href="https://github.com/addynoven">Go to github.com/addynoven</a></p>
+</body>
+</html>
