@@ -7,6 +7,11 @@
 <script>
 (function () {
   var NEW_ORIGIN = "https://addynoven.github.io";
+  // The game Wildbrush is called Ourwild now.
+  if (/^\/wildbrush(\/|$)/i.test(location.pathname)) {
+    location.replace(NEW_ORIGIN + "/ourwild" + location.pathname.replace(/^\/[^\/]+/, "").replace(/^$/, "/") + location.search + location.hash);
+    return;
+  }
   var m = /^\/(neonhub|neonmanga)(\/|$)/i.exec(location.pathname);
   if (!m) return;
   var rest = location.pathname.replace(/^\/[^\/]+/, "");
